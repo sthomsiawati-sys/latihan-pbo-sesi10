@@ -38,9 +38,21 @@ def muat_aman(path):
         print("Kesalahan I/O:", err)
     return None
 
-if __name__ == "__main__":
+if __name__ == "__main__":                             # BLOK BARU (Langkah 7)
     daftar = muat_csv("buku.csv")
     simpan_json("buku.json", daftar)
-    hasil = muat_json("buku.json")
-    print(hasil)
-    print("Sama persis?", hasil == daftar)
+
+    hasil = muat_aman("buku.json")
+    if hasil is None:
+        print("Pemuatan gagal, berkas tidak ditimpa.")
+    else:
+        print(hasil)
+        print("Sama persis?", hasil == daftar)
+
+    print("--- uji berkas hilang ---")
+    print(muat_aman("tidak_ada.json"))
+
+    print("--- uji JSON rusak ---")
+    with open("rusak.json", "w", encoding="utf-8") as f:
+        f.write("[{")
+    print(muat_aman("rusak.json"))
