@@ -20,7 +20,13 @@ def simpan_json(path, daftar):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
+def muat_json(path):
+    with open(path, encoding="utf-8") as f:
+        return [Buku(**d) for d in json.load(f)]
+    
 if __name__ == "__main__":
     daftar = muat_csv("buku.csv")
     simpan_json("buku.json", daftar)
-    print("Tersimpan ke buku.json") 
+    hasil = muat_json("buku.json")
+    print(hasil)
+    print("Sama persis?", hasil == daftar)
