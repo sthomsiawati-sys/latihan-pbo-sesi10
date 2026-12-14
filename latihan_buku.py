@@ -15,7 +15,12 @@ def muat_csv(path):
         return [Buku(b["kode"], b["judul"], int(b["stok"]))
                 for b in csv.DictReader(f)]
 
+def simpan_json(path, daftar):
+    data = [asdict(b) for b in daftar]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
 
 if __name__ == "__main__":
     daftar = muat_csv("buku.csv")
-    print(daftar)  
+    simpan_json("buku.json", daftar)
+    print("Tersimpan ke buku.json") 

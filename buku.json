@@ -1,0 +1,17 @@
+[
+  {
+    "kode": "B01",
+    "judul": "Pemrograman Python",
+    "stok": 10
+  },
+  {
+    "kode": "B02",
+    "judul": "Basis Data",
+    "stok": 5
+  },
+  {
+    "kode": "B03",
+    "judul": "Jaringan Komputer",
+    "stok": 7
+  }
+]
